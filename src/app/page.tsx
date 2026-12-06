@@ -16,6 +16,12 @@ const experiments = [
     title: 'Particle Field',
     description: '12,000 particles drifting in cool aquatic tones, pulled toward your cursor and glowing red the closer they get — like a magnet through iron filings. Built with plain canvas 2D — no rendering libraries.',
   },
+  {
+    href: '/experiments/market-sessions',
+    icon: '🕐',
+    title: 'Global Market Sessions',
+    description: 'A live clock for the US 23/5 trading week, in Melbourne time: pre-market, regular, post-market, overnight and the daily pause, alongside ASX, Tokyo, Hong Kong, Singapore, Europe and the FX sessions. Includes a 7-day view, session overlaps and a modelled activity profile. DST is handled from time zone data, not hard-coded offsets.',
+  },
 ];
 
 export default function HomePage() {

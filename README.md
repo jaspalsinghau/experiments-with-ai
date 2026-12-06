@@ -7,6 +7,7 @@ A collection of personal projects built with [Claude Code](https://claude.ai/cod
 | Experiment | Description | Details |
 |---|---|---|
 | Markets Overview | Candlestick charts for global equity indices, gold, and AUD/USD with EMA overlays and a daily/weekly/monthly toggle | [docs/markets-overview.md](docs/markets-overview.md) |
+| Global Market Sessions | Live US 23/5, Asia, ASX, Europe and FX sessions in Melbourne time with a 7-day view and modelled activity profile | [docs/market-sessions.md](docs/market-sessions.md) |
 
 ---
 

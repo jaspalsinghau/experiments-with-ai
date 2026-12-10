@@ -139,7 +139,7 @@ export default function HomePage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
             <a
-              href="https://github.com/jaspalsinghau/experiments-with-claude"
+              href="https://github.com/jaspalsinghau/experiments-with-ai"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--primary"
@@ -326,7 +326,7 @@ export default function HomePage() {
           <a
             ref={(el) => addRef(el, 13)}
             className="reveal btn btn--ghost"
-            href="https://github.com/jaspalsinghau/experiments-with-claude"
+            href="https://github.com/jaspalsinghau/experiments-with-ai"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -359,7 +359,7 @@ export default function HomePage() {
             </div>
 
             <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              <a href="https://github.com/jaspalsinghau/experiments-with-claude" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/jaspalsinghau/experiments-with-ai" target="_blank" rel="noopener noreferrer"
                 style={{ fontSize: '0.875rem', color: 'var(--grey-500)', textDecoration: 'none', transition: 'color 0.2s' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--paper)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--grey-500)')}

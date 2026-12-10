@@ -30,7 +30,7 @@ export default function DataStatusBar() {
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-gray-800">Data Status</h3>
         <a
-          href="https://github.com/jaspalsinghau/experiments-with-claude/actions/workflows/deploy.yml"
+          href="https://github.com/jaspalsinghau/experiments-with-ai/actions/workflows/deploy.yml"
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs text-blue-600 hover:text-blue-800 underline"

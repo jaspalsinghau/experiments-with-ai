@@ -6,24 +6,29 @@ import { useEffect, useRef } from 'react';
 const experiments = [
   {
     href: '/dashboards/markets',
+    tool: 'Claude Code',
     icon: '📈',
     title: 'Markets Overview',
     description: 'A dashboard of daily candlestick charts for global equity indices, commodities, and FX, built with Next.js and served as a static site on GitHub Pages. Price data is fetched from the Tiingo API via a scheduled GitHub Actions workflow and stored as CSV files — the browser never calls Tiingo directly.',
   },
   {
     href: '/experiments/particle-field',
+    tool: 'Claude Code',
     icon: '✨',
     title: 'Particle Field',
     description: '12,000 particles drifting in cool aquatic tones, pulled toward your cursor and glowing red the closer they get — like a magnet through iron filings. Built with plain canvas 2D — no rendering libraries.',
   },
   {
     href: '/experiments/market-sessions',
+    tool: 'Claude Code',
     icon: '🕐',
     title: 'Global Market Sessions',
     description: 'A live clock for the US 23/5 trading week, in Melbourne time: pre-market, regular, post-market, overnight and the daily pause, alongside ASX, Tokyo, Hong Kong, Singapore, Europe and the FX sessions. Includes a 7-day view, session overlaps and a modelled activity profile. DST is handled from time zone data, not hard-coded offsets.',
   },
   {
     href: '/experiments/maslow-infrastructure',
+    tool: 'Gemini',
+    toolVerb: 'Written with',
     icon: '📄',
     cta: 'Read',
     title: 'Sequencing Infrastructure Development: A Maslow-Grounded Strategy for Poverty Eradication',
@@ -224,7 +229,23 @@ export default function HomePage() {
                   (e.currentTarget as HTMLElement).style.borderColor = 'var(--grey-100)';
                 }}
               >
-                <div style={{ fontSize: '1.75rem' }}>{exp.icon}</div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+                  <div style={{ fontSize: '1.75rem' }}>{exp.icon}</div>
+                  <span style={{
+                    padding: '0.25rem 0.75rem',
+                    borderRadius: 999,
+                    background: 'var(--accent-soft)',
+                    border: '1px solid rgba(245,166,35,0.4)',
+                    color: 'var(--accent-deep)',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    whiteSpace: 'nowrap',
+                  }}>
+                    {exp.toolVerb ?? 'Built with'} {exp.tool}
+                  </span>
+                </div>
                 <h3 style={{
                   fontWeight: 700,
                   fontSize: '1.0625rem',

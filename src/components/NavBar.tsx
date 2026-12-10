@@ -26,9 +26,9 @@ export default function NavBar() {
             color: 'var(--accent)',
             letterSpacing: '-0.02em',
             flexShrink: 0,
-          }}>EC</span>
+          }}>EA</span>
           <span style={{ fontWeight: 700, fontSize: '0.9375rem', color: 'var(--ink)', letterSpacing: '-0.02em' }}>
-            Experiments with Claude
+            Experiments with AI
           </span>
         </Link>
       </div>

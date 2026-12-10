@@ -22,6 +22,13 @@ const experiments = [
     title: 'Global Market Sessions',
     description: 'A live clock for the US 23/5 trading week, in Melbourne time: pre-market, regular, post-market, overnight and the daily pause, alongside ASX, Tokyo, Hong Kong, Singapore, Europe and the FX sessions. Includes a 7-day view, session overlaps and a modelled activity profile. DST is handled from time zone data, not hard-coded offsets.',
   },
+  {
+    href: '/experiments/maslow-infrastructure',
+    icon: '📄',
+    cta: 'Read',
+    title: 'Sequencing Infrastructure Development: A Maslow-Grounded Strategy for Poverty Eradication',
+    description: 'A writing experiment with Google Gemini. I gave it my thesis that water, healthcare, electricity and education should be built in that order, along Maslow\'s hierarchy of needs, and asked it to write an academic article grounded in published sources. Published as Gemini wrote it, references included.',
+  },
 ];
 
 export default function HomePage() {
@@ -106,7 +113,7 @@ export default function HomePage() {
             maxWidth: 680,
           }}>
             Personal experiments{' '}
-            <span style={{ color: 'var(--accent)' }}>built with Claude Code.</span>
+            <span style={{ color: 'var(--accent)' }}>with AI.</span>
           </h1>
 
           <p style={{
@@ -127,7 +134,7 @@ export default function HomePage() {
             maxWidth: 560,
             marginBottom: '2.5rem',
           }}>
-            A collection of real-world dashboards and tools I build using Claude Code — shipping ideas faster than I ever could alone.
+            A collection of real-world dashboards, tools and writing experiments with AI. The site and its tools are built with Claude Code, shipping ideas faster than I ever could alone.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -184,7 +191,7 @@ export default function HomePage() {
               marginBottom: '3rem',
             }}
           >
-            Each project is a standalone experiment — a real tool I actually use, built end-to-end with Claude Code.
+            Each project is a standalone experiment: mostly real tools I use, built end-to-end with Claude Code, plus tests of what other AI models can do.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -243,7 +250,7 @@ export default function HomePage() {
                   alignItems: 'center',
                   gap: '0.25rem',
                 }}>
-                  Explore →
+                  {exp.cta ?? 'Explore'} →
                 </span>
               </Link>
             ))}
@@ -347,7 +354,7 @@ export default function HomePage() {
                 Experiments<span style={{ color: 'var(--accent)' }}>.</span>
               </p>
               <p style={{ fontSize: '0.875rem', color: 'var(--grey-500)' }}>
-                Personal coding experiments built with Claude Code.
+                Personal experiments with AI, built with Claude Code.
               </p>
             </div>
 

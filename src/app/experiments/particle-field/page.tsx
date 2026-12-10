@@ -3,7 +3,7 @@ import Link from 'next/link';
 import ParticleFieldSection from '@/components/particles/ParticleFieldSection';
 
 export const metadata: Metadata = {
-  title: 'Particle Field | Experiments with Claude',
+  title: 'Particle Field | Experiments with AI',
   description: '12,000 drifting particles in cool aquatic tones that glow red and rush toward your cursor like a magnet.',
 };
 

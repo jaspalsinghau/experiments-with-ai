@@ -3,7 +3,7 @@ import Link from 'next/link';
 import MarketSessionsClock from '@/components/market-sessions/MarketSessionsClock';
 
 export const metadata: Metadata = {
-  title: 'Global Market Sessions | Experiments with Claude',
+  title: 'Global Market Sessions | Experiments with AI',
   description:
     'Live US 23/5, Asian, Australian, European and FX sessions in Melbourne time, with a 7-day view and a modelled activity profile.',
 };

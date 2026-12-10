@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import MarketsGrid from '@/components/dashboard/MarketsGrid';
 
 export const metadata: Metadata = {
-  title: 'Markets Overview | Experiments with Claude',
+  title: 'Markets Overview | Experiments with AI',
 };
 
 export default function MarketsPage() {

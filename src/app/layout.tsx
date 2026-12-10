@@ -4,7 +4,7 @@ import NavBar from '@/components/NavBar';
 
 export const metadata: Metadata = {
   title: 'Experiments with AI',
-  description: 'Personal experiments with AI: dashboards, tools and writing, built with Claude Code.',
+  description: 'Personal experiments with AI: dashboards, tools and writing.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

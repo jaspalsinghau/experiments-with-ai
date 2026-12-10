@@ -99,7 +99,7 @@ export default function HomePage() {
               letterSpacing: '0.01em',
             }}>
               <span className="pulse-dot" style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent)', flexShrink: 0 }} />
-              Designed &amp; built with Claude Code
+              Designed &amp; built with AI
             </span>
           </div>
 
@@ -134,7 +134,7 @@ export default function HomePage() {
             maxWidth: 560,
             marginBottom: '2.5rem',
           }}>
-            A collection of real-world dashboards, tools and writing experiments with AI. The site and its tools are built with Claude Code, shipping ideas faster than I ever could alone.
+            A collection of real-world dashboards, tools and writing experiments with AI. Built with AI tools, shipping ideas faster than I ever could alone.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -191,7 +191,7 @@ export default function HomePage() {
               marginBottom: '3rem',
             }}
           >
-            Each project is a standalone experiment: mostly real tools I use, built end-to-end with Claude Code, plus tests of what other AI models can do.
+            Each project is a standalone experiment: real tools I use and tests of what different AI models can do, built end-to-end with AI.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -278,7 +278,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Built with Claude Code callout */}
+      {/* Built with AI callout */}
       <section style={{ background: 'var(--ink-soft)', padding: '5rem 1.5rem' }}>
         <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto', textAlign: 'center' }}>
           <p
@@ -308,7 +308,7 @@ export default function HomePage() {
               margin: '0 auto 1.25rem',
             }}
           >
-            Everything in this repo is built with Claude Code
+            Everything in this repo is built with AI
           </h2>
           <p
             ref={(el) => addRef(el, 12)}
@@ -321,7 +321,7 @@ export default function HomePage() {
               margin: '0 auto 2.5rem',
             }}
           >
-            From architecture decisions to implementation details, Claude Code handles the heavy lifting — letting me focus on what I want to build rather than how to build it.
+            From architecture decisions to implementation details, AI handles the heavy lifting, letting me focus on what I want to build rather than how to build it.
           </p>
           <a
             ref={(el) => addRef(el, 13)}
@@ -354,7 +354,7 @@ export default function HomePage() {
                 Experiments<span style={{ color: 'var(--accent)' }}>.</span>
               </p>
               <p style={{ fontSize: '0.875rem', color: 'var(--grey-500)' }}>
-                Personal experiments with AI, built with Claude Code.
+                Personal experiments with AI.
               </p>
             </div>
 
@@ -381,7 +381,7 @@ export default function HomePage() {
               © {new Date().getFullYear()} Jaspal Singh. All rights reserved.
             </p>
             <p style={{ fontSize: '0.8125rem', color: 'var(--grey-600)' }}>
-              Built with Claude Code
+              Built with AI
             </p>
           </div>
         </div>

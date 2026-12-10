@@ -1,6 +1,6 @@
 # Experiments with AI
 
-A collection of personal experiments with AI, built with [Claude Code](https://claude.ai/code) and deployed as a static site on GitHub Pages.
+A collection of personal experiments with AI, built with AI tools and deployed as a static site on GitHub Pages.
 
 ## Experiments
 

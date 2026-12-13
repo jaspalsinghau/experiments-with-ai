@@ -1,0 +1,11 @@
+# Local sub-app ignores
+node_modules/
+.DS_Store
+*.local
+*.log
+coverage/
+
+# Note on `dist/`:
+# Keep `dist/` ignored if `experiments-with-ai` builds via GitHub Actions.
+# If the repo deploys committed static files directly from `main`, remove `dist/` below after confirming with the repo setup.
+dist/

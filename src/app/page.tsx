@@ -34,6 +34,14 @@ const experiments = [
     title: 'Sequencing Infrastructure Development: A Maslow-Grounded Strategy for Poverty Eradication',
     description: 'A writing experiment with Google Gemini. I gave it my thesis that water, healthcare, electricity and education should be built in that order, along Maslow\'s hierarchy of needs, and asked it to write an academic article grounded in published sources. Published as Gemini wrote it, references included.',
   },
+  {
+    href: '/soundstate/',
+    staticApp: true,
+    tool: 'Google Antigravity',
+    icon: '🎧',
+    title: 'SoundState',
+    description: 'A 100% client-side procedural focus and relaxation audio app built with React, TypeScript, and the native Web Audio API. Synthesizes real-time pink/brown noise via an AudioWorklet, 16 Hz Beta AM, 40 Hz Gamma, 70 BPM sub-pulse, a 0.1 Hz breathing resonance orb, Alpha-to-Theta glide, and procedural rain — with a drift-free timer and zero external audio files.',
+  },
 ];
 
 export default function HomePage() {
@@ -200,81 +208,104 @@ export default function HomePage() {
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {experiments.map((exp, i) => (
-              <Link
-                key={exp.href}
-                href={exp.href}
-                ref={(el) => addRef(el as HTMLElement | null, 3 + i)}
-                className="reveal"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.875rem',
-                  padding: '1.875rem',
-                  borderRadius: 'var(--radius)',
-                  border: '1px solid var(--grey-100)',
-                  background: 'var(--paper)',
-                  boxShadow: 'var(--shadow)',
-                  textDecoration: 'none',
-                  transition: 'transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-lg)';
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--grey-200)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.transform = '';
-                  (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow)';
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--grey-100)';
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-                  <div style={{ fontSize: '1.75rem' }}>{exp.icon}</div>
-                  <span style={{
-                    padding: '0.25rem 0.75rem',
-                    borderRadius: 999,
-                    background: 'var(--accent-soft)',
-                    border: '1px solid rgba(245,166,35,0.4)',
-                    color: 'var(--accent-deep)',
-                    fontSize: '0.75rem',
+            {experiments.map((exp, i) => {
+              const cardStyle: React.CSSProperties = {
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.875rem',
+                padding: '1.875rem',
+                borderRadius: 'var(--radius)',
+                border: '1px solid var(--grey-100)',
+                background: 'var(--paper)',
+                boxShadow: 'var(--shadow)',
+                textDecoration: 'none',
+                transition: 'transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s',
+              };
+              const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.boxShadow = 'var(--shadow-lg)';
+                e.currentTarget.style.borderColor = 'var(--grey-200)';
+              };
+              const handleMouseLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+                e.currentTarget.style.transform = '';
+                e.currentTarget.style.boxShadow = 'var(--shadow)';
+                e.currentTarget.style.borderColor = 'var(--grey-100)';
+              };
+              const cardInner = (
+                <>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+                    <div style={{ fontSize: '1.75rem' }}>{exp.icon}</div>
+                    <span style={{
+                      padding: '0.25rem 0.75rem',
+                      borderRadius: 999,
+                      background: 'var(--accent-soft)',
+                      border: '1px solid rgba(245,166,35,0.4)',
+                      color: 'var(--accent-deep)',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      letterSpacing: '0.04em',
+                      textTransform: 'uppercase',
+                      whiteSpace: 'nowrap',
+                    }}>
+                      {exp.toolVerb ?? 'Built with'} {exp.tool}
+                    </span>
+                  </div>
+                  <h3 style={{
                     fontWeight: 700,
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase',
-                    whiteSpace: 'nowrap',
+                    fontSize: '1.0625rem',
+                    color: 'var(--ink)',
+                    letterSpacing: '-0.02em',
                   }}>
-                    {exp.toolVerb ?? 'Built with'} {exp.tool}
+                    {exp.title}
+                  </h3>
+                  <p style={{
+                    fontSize: '0.9rem',
+                    color: 'var(--grey-500)',
+                    lineHeight: 1.65,
+                    flex: 1,
+                  }}>
+                    {exp.description}
+                  </p>
+                  <span style={{
+                    alignSelf: 'flex-start',
+                    fontSize: '0.875rem',
+                    fontWeight: 600,
+                    color: 'var(--accent-deep)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem',
+                  }}>
+                    {exp.cta ?? 'Explore'} →
                   </span>
-                </div>
-                <h3 style={{
-                  fontWeight: 700,
-                  fontSize: '1.0625rem',
-                  color: 'var(--ink)',
-                  letterSpacing: '-0.02em',
-                }}>
-                  {exp.title}
-                </h3>
-                <p style={{
-                  fontSize: '0.9rem',
-                  color: 'var(--grey-500)',
-                  lineHeight: 1.65,
-                  flex: 1,
-                }}>
-                  {exp.description}
-                </p>
-                <span style={{
-                  alignSelf: 'flex-start',
-                  fontSize: '0.875rem',
-                  fontWeight: 600,
-                  color: 'var(--accent-deep)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.25rem',
-                }}>
-                  {exp.cta ?? 'Explore'} →
-                </span>
-              </Link>
-            ))}
+                </>
+              );
+
+              return exp.staticApp ? (
+                <a
+                  key={exp.href}
+                  href={exp.href}
+                  ref={(el) => addRef(el, 3 + i)}
+                  className="reveal"
+                  style={cardStyle}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  {cardInner}
+                </a>
+              ) : (
+                <Link
+                  key={exp.href}
+                  href={exp.href}
+                  ref={(el) => addRef(el, 3 + i)}
+                  className="reveal"
+                  style={cardStyle}
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  {cardInner}
+                </Link>
+              );
+            })}
 
             <div
               ref={(el) => addRef(el, 3 + experiments.length)}

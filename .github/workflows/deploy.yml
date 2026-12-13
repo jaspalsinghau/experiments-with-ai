@@ -47,6 +47,15 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build SoundState
+        run: |
+          npm --prefix soundstate ci
+          npm --prefix soundstate run typecheck
+          npm --prefix soundstate run test
+          npm --prefix soundstate run build
+          mkdir -p out/soundstate
+          cp -R soundstate/dist/. out/soundstate/
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5

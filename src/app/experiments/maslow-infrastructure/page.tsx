@@ -1,15 +1,59 @@
 import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { PERSON_ID, WEBSITE_ID, absUrl, breadcrumbs, pageMetadata, personRef } from '@/lib/site';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Maslow-Grounded Infrastructure Sequencing | Experiments with AI',
-  description:
-    'An experiment: Gemini turns a thesis on sequencing water, healthcare, electricity and education along Maslow\'s hierarchy into an academic-style article with sources.',
-};
+const PATH = '/experiments/maslow-infrastructure/';
+const TITLE = 'Maslow-Grounded Infrastructure Sequencing | Experiments with AI';
+const DESCRIPTION =
+  'An experiment: Gemini turns a thesis on sequencing water, healthcare, electricity and education along Maslow\'s hierarchy into an academic-style article with sources.';
+const HEADLINE = 'Sequencing Infrastructure Development: A Maslow-Grounded Strategy for Poverty Eradication';
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  type: 'article',
+  publishedTime: '2026-10',
+});
+
+// Authorship as stated on the page: thesis by Jaspal Singh, text written by Gemini.
+const jsonLd = [
+  personRef,
+  {
+    '@type': 'Article',
+    '@id': `${absUrl(PATH)}#article`,
+    headline: HEADLINE,
+    alternativeHeadline:
+      'An experiment: Gemini turns my thesis on poverty and infrastructure sequencing into an academic-style article.',
+    description: DESCRIPTION,
+    url: absUrl(PATH),
+    mainEntityOfPage: absUrl(PATH),
+    image: absUrl('/og-image.png'),
+    datePublished: '2026-10',
+    inLanguage: 'en',
+    articleSection: 'Development economics',
+    timeRequired: 'PT7M',
+    contributor: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    creator: { '@type': 'SoftwareApplication', name: 'Google Gemini', applicationCategory: 'Generative AI' },
+    isBasedOn: 'https://share.gemini.google/a9sm3rehddcC',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: [
+      { '@type': 'Thing', name: "Maslow's hierarchy of needs", sameAs: 'https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs' },
+      { '@type': 'Thing', name: 'Poverty reduction' },
+      { '@type': 'Thing', name: 'Infrastructure development' },
+    ],
+    keywords:
+      "Maslow's hierarchy of needs, poverty eradication, infrastructure sequencing, clean water, healthcare, electrification, education, development economics, Gemini",
+  },
+  breadcrumbs(HEADLINE, PATH),
+];
 
 export default function MaslowInfrastructurePage() {
   return (
     <>
+      <JsonLd data={jsonLd} />
       <header className="article-hero">
         <div className="article-hero__inner">
           <Link href="/" className="article-back">

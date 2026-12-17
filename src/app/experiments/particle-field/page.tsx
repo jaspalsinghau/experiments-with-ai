@@ -1,15 +1,44 @@
 import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { PERSON_ID, WEBSITE_ID, absUrl, breadcrumbs, pageMetadata, personRef } from '@/lib/site';
 import Link from 'next/link';
 import ParticleFieldSection from '@/components/particles/ParticleFieldSection';
 
-export const metadata: Metadata = {
-  title: 'Particle Field | Experiments with AI',
-  description: '12,000 drifting particles in cool aquatic tones that glow red and rush toward your cursor like a magnet.',
-};
+const PATH = '/experiments/particle-field/';
+const NAME = 'Particle Field';
+const TITLE = 'Particle Field | Experiments with AI';
+const DESCRIPTION =
+  '12,000 drifting particles in cool aquatic tones that glow red and rush toward your cursor like a magnet.';
+const LONG_DESCRIPTION =
+  '12,000 particles drifting in cool aquatic tones, pulled toward your cursor and glowing red the closer they get, like a magnet through iron filings. Built with plain canvas 2D, no rendering libraries.';
+const CATEGORY = 'MultimediaApplication';
+const KEYWORDS =
+  'particle simulation, HTML canvas, generative art, interactive animation, creative coding';
+
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+
+const jsonLd = [
+  personRef,
+  {
+    '@type': 'WebApplication',
+    '@id': `${absUrl(PATH)}#app`,
+    name: NAME,
+    url: absUrl(PATH),
+    description: LONG_DESCRIPTION,
+    applicationCategory: CATEGORY,
+    operatingSystem: 'Any (web browser)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'AUD' },
+    author: { '@id': PERSON_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    keywords: KEYWORDS,
+  },
+  breadcrumbs(NAME, PATH),
+];
 
 export default function ParticleFieldPage() {
   return (
     <div>
+      <JsonLd data={jsonLd} />
       <div className="px-4 pt-6 pb-2 max-w-screen-2xl mx-auto">
         <Link href="/" className="text-sm text-gray-500 hover:text-gray-900">
           ← Back to experiments

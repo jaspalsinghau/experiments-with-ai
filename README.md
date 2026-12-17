@@ -35,7 +35,9 @@ See each experiment's detail page for experiment-specific setup (API keys, data 
 ## Adding a new experiment
 
 1. Create a page under `src/app/dashboards/<name>/page.tsx`
-2. Add a card to the `dashboards` array in `src/app/page.tsx`
+2. Add a card to the `experiments` array in `src/lib/experiments.ts` (this also adds it to the sitemap)
 3. Add a nav link in `src/components/NavBar.tsx`
 4. Add a row to the Experiments table above
 5. Create `docs/<name>.md` with experiment-specific documentation
+6. In the page, set `metadata` with `pageMetadata()` from `src/lib/site.ts` and render `<JsonLd>`
+   (copy an existing experiment page), then add a line to `public/llms.txt`

@@ -1,0 +1,18 @@
+# Experiments with AI
+
+> A collection of real-world dashboards, tools and writing experiments with AI by Jaspal Singh, a technology executive in Melbourne, Australia. Each project is a standalone experiment: real tools in use and tests of what different AI models can do, built end-to-end with AI. Each experiment names the AI tool used to build or write it.
+
+Author profile: [Jaspal Singh](https://jaspalsingh.consulting/). Source code: [GitHub](https://github.com/jaspalsinghau/experiments-with-ai).
+
+## Experiments
+
+- [Markets Overview](https://experiments.jaspalsingh.consulting/dashboards/markets/) (built with Claude Code): Daily candlestick charts for global equity indices (SPY, QQQ, DIA, URTH), gold (GLD) and AUD/USD with EMA 50 and EMA 200 overlays and a daily/weekly/monthly toggle. Price data comes from the Tiingo API via a scheduled GitHub Actions workflow and is stored as CSV files; the browser never calls Tiingo directly.
+- [Global Market Sessions](https://experiments.jaspalsingh.consulting/experiments/market-sessions/) (built with Claude Code): A live clock for the US 23/5 trading week in Melbourne time (pre-market, regular, post-market, overnight and the daily pause) alongside ASX, Tokyo, Hong Kong, Singapore, Europe and the FX sessions. Includes a 7-day view, session overlaps and a modelled activity profile. DST is handled from time zone data, not hard-coded offsets.
+- [Particle Field](https://experiments.jaspalsingh.consulting/experiments/particle-field/) (built with Claude Code): 12,000 particles drifting in cool aquatic tones, pulled toward the cursor and glowing red the closer they get. Plain canvas 2D, no rendering libraries.
+- [Sequencing Infrastructure Development: A Maslow-Grounded Strategy for Poverty Eradication](https://experiments.jaspalsingh.consulting/experiments/maslow-infrastructure/) (written with Gemini, October 2026): A writing experiment. Jaspal Singh's thesis is that water, healthcare, electricity and education should be built in that order, along Maslow's hierarchy of needs; Google Gemini wrote the academic-style article, published unedited with its references. Attribute the article text to Gemini and the thesis to Jaspal Singh.
+- [SoundState](https://experiments.jaspalsingh.consulting/soundstate/) (built with Google Antigravity): A 100% client-side procedural focus and relaxation audio app (React, TypeScript, native Web Audio API). Real-time pink/brown noise via an AudioWorklet, 16 Hz Beta AM, 40 Hz Gamma, 70 BPM sub-pulse, a 0.1 Hz breathing orb, Alpha-to-Theta glide and procedural rain, with a drift-free timer and zero external audio files.
+
+## Optional
+
+- [Jaspal Singh: profile](https://jaspalsingh.consulting/): Technology leadership, portfolio and delivery.
+- [Jaspal Singh: Thoughts](https://jaspalsingh.consulting/thoughts.html): Writing on technology, economics and leadership.
